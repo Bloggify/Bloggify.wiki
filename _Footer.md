@@ -1,1 +1,1 @@
-Test footer
+For any questions, feel free to [email us](support@bloggify.org) or open an issue. 
