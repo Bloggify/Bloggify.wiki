@@ -1,3 +1,6 @@
+Migration Guide
+===============
+
 There are breaking changes in the new version of Bloggify, so you will need to update your code to make it work with the new version. Here are the steps you need to follow to migrate your code:
 
 ### 1. Make Sure the Application is Installed
@@ -15,9 +18,9 @@ npm install bloggify@^4.0.0
 
 ### 3. From AJS to EJS
 
-**Bloggify 3.x.x** used ajs as the default template engine, while **Bloggify 4.x.x** uses ejs. You will need to update your templates to use ejs syntax instead of ajs syntax.
+**Bloggify 3.x.x** used `ajs` as the default template engine, while **Bloggify 4.x.x** uses `ejs`. You will need to update your templates to use `ejs` syntax instead of `ajs` syntax.
 
-Start by renaming the files in app/routes and app/partials from .ajs to .ejs. Then, update the syntax in your templates to use ejs syntax.
+Start by renaming the files in `app/routes` and `app/partials` from `.ajs` to `.ejs`. Then, update the syntax in your templates to use `ejs` syntax.
 
 
 ```sh
@@ -25,7 +28,7 @@ find app/routes -name "*.ajs" -exec sh -c 'mv "$0" "${0%.ajs}.ejs"' {} \;
 find app/partials -name "*.ajs" -exec sh -c 'mv "$0" "${0%.ajs}.ejs"' {} \;
 ```
 
-Then uninstall bloggify-ajs-components and install bloggify-ejs-components:
+Then uninstall `bloggify-ajs-components` and install `bloggify-ejs-components`:
 
 ```sh
 npm uninstall bloggify-ajs-components
@@ -34,13 +37,13 @@ npm install bloggify-ejs-components
 
 ### 4. Update the Dependencies
 
-Update the bloggify-* dependencies in your package.json file to the latest versions compatible with Bloggify 4.x.x. You can check the latest versions of the dependencies on npm.
+Update the `bloggify-*` dependencies in your `package.json` file to the latest versions compatible with Bloggify 4.x.x. You can check the latest versions of the dependencies on npm.
 
 ### 5. Changes in package.json
 
 #### Module Type
 
-Bloggify 4.x.x uses ES modules by default, so you will need to update your package.json file to specify the module type. Add the following line to your package.json file:
+Bloggify 4.x.x uses ES modules by default, so you will need to update your `package.json` file to specify the module type. Add the following line to your `package.json` file:
 
 ```json
 "type": "module",
@@ -48,7 +51,7 @@ Bloggify 4.x.x uses ES modules by default, so you will need to update your packa
 
 #### Scripts
 
-Update the scripts in your package.json file to use the new commands for development and production run. The new commands are:
+Update the scripts in your `package.json` file to use the new commands for development and production run. The new commands are:
 
 ```json
 "scripts": {
@@ -93,7 +96,7 @@ The default entrypoint is `app/assets/application.js`, so you will need to make 
 
 #### Actions
 
-Use export const someAction instead of exports.someAction. For example, if you were defining an action like this:
+Use `export const someAction` instead of `exports.someAction`. For example, if you were defining an action like this:
 
 ```js
 exports.someAction = ["post", ctx => ... ];
@@ -113,7 +116,7 @@ export * from "bloggify-utils/lib/actions/db.js";
 
 #### Routes
 
-Use export const get = ctx => { ... } instead of exports.get = ctx => { ... }, like this:
+Use `export const get = ctx => { ... }` instead of `exports.get = ctx => { ... }`, like this:
 
 ```js
 export const get = ctx => {
@@ -124,9 +127,9 @@ export const get = ctx => {
 }
 ```
 
-#### React: rename js into jsx
+#### React: rename `.js` into `.jsx`
 
-If you are using React, you will need to rename your JavaScript files that contain JSX syntax from .js to .jsx. For example, if you have a file named MyComponent.js that contains JSX syntax, you will need to rename it to MyComponent.jsx.
+If you are using React, you will need to rename your JavaScript files that contain JSX syntax from `.js` to `.jsx`. For example, if you have a file named `MyComponent.js` that contains JSX syntax, you will need to rename it to `MyComponent.jsx`.
 
 ```sh
 find app/assets -name "*.js" -exec sh -c 'mv "$0" "${0%.js}.jsx"' {} \;
@@ -134,7 +137,7 @@ find app/assets -name "*.js" -exec sh -c 'mv "$0" "${0%.js}.jsx"' {} \;
 
 #### Models
 
-Use export default the model instead of module.exports. For example, if you were defining a model like this:
+Use `export default` the model instead of `module.exports`. For example, if you were defining a model like this:
 
 ```js
 module.exports = {
@@ -157,7 +160,7 @@ export default Component;
 
 #### Services
 
-Same as models, use export default the service instead of module.exports, like this:
+Same as models, use `export default` the service instead of `module.exports`, like this:
 
 ```js
 export default class MyService {
