@@ -1,6 +1,3 @@
-Migration Guide
-===============
-
 There are breaking changes in the new version of Bloggify, so you will need to update your code to make it work with the new version. Here are the steps you need to follow to migrate your code:
 
 ### 1. Make Sure the Application is Installed
