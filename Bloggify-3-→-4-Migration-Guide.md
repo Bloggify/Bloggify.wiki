@@ -111,6 +111,8 @@ If you import and export all actions from a file, you can use the following synt
 export * from "bloggify-utils/lib/actions/db.js";
 ```
 
+⚠️ **Note**: The `db.delete` action has been renamed into `db.deleteRecord`.
+
 #### Routes
 
 Use `export const get = ctx => { ... }` instead of `exports.get = ctx => { ... }`, like this:
