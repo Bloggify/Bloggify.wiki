@@ -32,6 +32,8 @@ npm uninstall bloggify-ajs-components
 npm install bloggify-ejs-components
 ```
 
+Replace `<% include(...) %>` with `<%- include(...) %>`.
+
 ### 4. Update the Dependencies
 
 Update the `bloggify-*` dependencies in your `package.json` file to the latest versions compatible with Bloggify 4.x.x. You can check the latest versions of the dependencies on npm.
