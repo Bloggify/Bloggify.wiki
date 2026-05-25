@@ -59,7 +59,7 @@ Update the scripts in your `package.json` file to use the new commands for devel
   "bundle": "bloggify bundle",
   "start:debug": "node inspect ./node_modules/.bin/bloggify dev-start",
   "start:prod:debug": "node inspect `which bloggify` start",
-  "create-dummy-data": "bloggify script scripts/1-create-dummy-data.js",
+  "create-dummy-data": "bloggify script scripts/1-create-dummy-data.js"
 }
 ```
 
